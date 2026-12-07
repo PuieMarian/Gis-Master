@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIS Master's Map</title>
+  <meta name="description" content="Harta centrelor universitare din România care oferă un master în GIS.">
+</head>
+<body>
+  <div id="app">
+    <aside id="panel" aria-label="Lista universităților">
+      <header>
+        <h1>GIS Master's Map</h1>
+        <p class="lead">Centre universitare din România cu master în GIS.</p>
+      </header>
+
+      <div class="controls">
+        <label class="field">
+          <span>Căutare</span>
+          <input id="search" type="search" placeholder="Oraș, universitate sau program" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Sortare</span>
+          <select id="sort">
+            <option value="name">Nume</option>
+            <option value="score">Scor (descrescător)</option>
+            <option value="students">Număr de studenți</option>
+            <option value="year">An (cel mai vechi)</option>
+          </select>
+        </label>
+      </div>
+
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty" hidden>Niciun rezultat.</p>
+
+      <footer>
+        <div class="legend" aria-label="Legendă scor">
+          <span>Scor</span>
+          <b>6</b>
+          <i class="ramp"></i>
+          <b>9</b>
+          <span class="nodata"><i class="dot"></i> fără scor</span>
+        </div>
+        <p class="note">Notele oferite de studenți reflectă percepția fiecăruia, au un grad ridicat de subiectivism și trebuie tratate ca atare.</p>
+      </footer>
+    </aside>
+
+    <main id="stage">
+      <div id="map" role="application" aria-label="Harta universităților"></div>
+      <div id="basemaps" class="basemaps" role="radiogroup" aria-label="Hartă de fundal">
+        <label><input type="radio" name="basemap" value="osm" checked> OpenStreetMap</label>
+        <label><input type="radio" name="basemap" value="topo"> Topografică</label>
+        <label><input type="radio" name="basemap" value="imagery"> Satelit</label>
+        <label class="sep"><input type="checkbox" id="graticule"> Grilă</label>
+      </div>
+    </main>
+  </div>
+
+  <div id="popup" class="popup" hidden>
+    <button id="popup-close" class="popup-close" type="button" aria-label="Închide">×</button>
+    <div id="popup-body"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

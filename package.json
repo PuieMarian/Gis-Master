@@ -1,0 +1,21 @@
+{
+  "name": "gis-masters-map",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive map of Romanian university centres that offer a GIS master's programme.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "ol": "^10.6.1"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "author": "Marian Puie",
+  "license": "ISC"
+}
